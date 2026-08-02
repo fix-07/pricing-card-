@@ -1,0 +1,40 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f3f4f6;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 32px;
+  font-size: 1.75rem;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+#status {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #065f46;
+  text-align: center;
+  min-height: 44px;
+}

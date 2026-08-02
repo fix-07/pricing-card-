@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Card Component</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Pricing Plans</h1>
+
+    <section class="cards" id="cards">
+      <!-- Declarative usage -->
+      <pricing-card
+        title="Basic Plan"
+        price="$9.99 /month"
+        features="1 GB Storage,Basic Support,All Core Features"
+        button-text="Start Trial">
+      </pricing-card>
+    </section>
+
+    <p id="status" aria-live="polite">Click a plan button to test interactivity.</p>
+  </main>
+
+  <script type="module">
+    import { PricingCard } from './pricing-card.js';
+
+    const cardsContainer = document.getElementById('cards');
+    const status = document.getElementById('status');
+
+    // Programmatic usage: Card({ title, price, features })
+    cardsContainer.appendChild(
+      PricingCard.create({
+        title: 'Pro Plan',
+        price: '$19.99 /month',
+        features: ['10 GB Storage', 'Priority Support', 'Advanced Analytics'],
+        buttonText: 'Get Started',
+      })
+    );
+
+    cardsContainer.appendChild(
+      PricingCard.create({
+        title: 'Enterprise',
+        price: '$49.99 /month',
+        features: ['Unlimited Storage', '24/7 Support', 'Custom Integrations'],
+        buttonText: 'Contact Sales',
+      })
+    );
+
+    // Listen for button clicks from any card
+    cardsContainer.addEventListener('select', (event) => {
+      const { title, price } = event.detail;
+      status.textContent = `Selected: ${title} (${price})`;
+    });
+  </script>
+</body>
+</html>
